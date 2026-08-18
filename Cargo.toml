@@ -1,0 +1,24 @@
+[package]
+name = "game_of_life"
+version = "1.0.0"
+edition = "2021"
+authors = ["Harry Mendez"]
+description = "Conway's Game of Life renderizado en tiempo real sobre un framebuffer propio"
+
+[dependencies]
+minifb = "0.28"
+
+[lib]
+name = "game_of_life"
+path = "src/lib.rs"
+
+[[bin]]
+name = "game_of_life"
+path = "src/main.rs"
+
+[[bin]]
+name = "gif"
+path = "src/bin/gif.rs"
+
+[profile.release]
+opt-level = 3
