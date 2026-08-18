@@ -124,3 +124,78 @@ impl Life {
         }
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::organisms::*;
+
+    fn live(life: &Life) -> Vec<(i32, i32)> {
+        let mut v = Vec::new();
+        for y in 0..life.height {
+            for x in 0..life.width {
+                if life.is_alive(x, y) {
+                    v.push((x as i32, y as i32));
+                }
+            }
+        }
+        v
+    }
+
+    /// Devuelve el desplazamiento si tras `steps` turnos el patron es el
+    /// mismo trasladado; None si se deformo.
+    fn displacement(p: &Pattern, steps: usize) -> Option<(i32, i32)> {
+        let mut life = Life::new(60, 60);
+        life.spawn(p, 20, 20, Orient::R0);
+        let before = live(&life);
+        for _ in 0..steps {
+            life.step();
+        }
+        let after = live(&life);
+        if before.len() != after.len() {
+            return None;
+        }
+        let d = (after[0].0 - before[0].0, after[0].1 - before[0].1);
+        let shifted: Vec<_> = before.iter().map(|(x, y)| (x + d.0, y + d.1)).collect();
+        (shifted == after).then_some(d)
+    }
+
+    #[test]
+    fn naves_se_trasladan_sin_deformarse() {
+        assert!(displacement(&GLIDER, 4).is_some_and(|d| d != (0, 0)));
+        assert!(displacement(&LWSS, 4).is_some_and(|d| d != (0, 0)));
+        assert!(displacement(&MWSS, 4).is_some_and(|d| d != (0, 0)));
+        assert!(displacement(&HWSS, 4).is_some_and(|d| d != (0, 0)));
+    }
+
+    #[test]
+    fn still_lifes_no_cambian() {
+        for p in [&BLOCK, &BEEHIVE, &LOAF, &BOAT, &TUB, &SHIP, &POND] {
+            assert_eq!(displacement(p, 1), Some((0, 0)), "{}", p.name);
+        }
+    }
+
+    #[test]
+    fn osciladores_vuelven_a_su_periodo() {
+        for (p, period) in [
+            (&BLINKER, 2usize),
+            (&TOAD, 2),
+            (&BEACON, 2),
+            (&PULSAR, 3),
+            (&PENTADECATHLON, 15),
+        ] {
+            assert_eq!(displacement(p, period), Some((0, 0)), "{}", p.name);
+        }
+    }
+
+    #[test]
+    fn el_canon_de_gosper_produce_gliders() {
+        let mut life = Life::new(80, 80);
+        life.spawn(&GOSPER_GUN, 5, 5, Orient::R0);
+        let inicial = life.population();
+        for _ in 0..60 {
+            life.step();
+        }
+        assert!(life.population() > inicial, "el canon deberia crecer");
+    }
+}
