@@ -99,3 +99,22 @@ pattern!(
     "pentadecathlon",
     ["..O....O..", "OO.OOOO.OO", "..O....O.."]
 );
+
+// --- Naves ---
+
+pattern!(GLIDER, "glider", [".O.", "..O", "OOO"]);
+pattern!(
+    LWSS,
+    "lightweight spaceship",
+    [".O..O", "O....", "O...O", "OOOO."]
+);
+pattern!(
+    MWSS,
+    "middleweight spaceship",
+    ["...O..", ".O...O", "O.....", "O....O", "OOOOO."]
+);
+pattern!(
+    HWSS,
+    "heavyweight spaceship",
+    ["...OO..", ".O....O", "O......", "O.....O", "OOOOOO."]
+);
