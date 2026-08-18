@@ -69,3 +69,33 @@ pattern!(BOAT, "boat", ["OO.", "O.O", ".O."]);
 pattern!(TUB, "tub", [".O.", "O.O", ".O."]);
 pattern!(SHIP, "ship", ["OO.", "O.O", ".OO"]);
 pattern!(POND, "pond", [".OO.", "O..O", "O..O", ".OO."]);
+
+// --- Osciladores ---
+
+pattern!(BLINKER, "blinker", ["OOO"]);
+pattern!(TOAD, "toad", [".OOO", "OOO."]);
+pattern!(BEACON, "beacon", ["OO..", "OO..", "..OO", "..OO"]);
+pattern!(
+    PULSAR,
+    "pulsar",
+    [
+        "..OOO...OOO..",
+        ".............",
+        "O....O.O....O",
+        "O....O.O....O",
+        "O....O.O....O",
+        "..OOO...OOO..",
+        ".............",
+        "..OOO...OOO..",
+        "O....O.O....O",
+        "O....O.O....O",
+        "O....O.O....O",
+        ".............",
+        "..OOO...OOO..",
+    ]
+);
+pattern!(
+    PENTADECATHLON,
+    "pentadecathlon",
+    ["..O....O..", "OO.OOOO.OO", "..O....O.."]
+);
